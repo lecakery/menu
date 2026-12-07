@@ -106,6 +106,10 @@ img{max-width:100%;display:block}
 .enter:hover{background:var(--butter);color:var(--choc)}
 .enter:hover .ar-d{color:var(--choc)}
 .cover-foot{height:76px}
+.cover.photo-bg{background:#2E2220 url(img/cover-bg.webp) center 40%/cover no-repeat;isolation:isolate}
+.cover.photo-bg::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(30,22,20,.8),rgba(30,22,20,.74) 45%,rgba(30,22,20,.86))}
+.cover.photo-bg .intro .en,.cover.photo-bg .intro .ar{color:rgba(254,247,230,.9)}
+.cover.photo-bg .enter{border-color:rgba(254,239,182,.55)}
 
 /* ---------- top bar ---------- */
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(46,34,32,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -149,7 +153,7 @@ img{max-width:100%;display:block}
 .cat-link:hover{padding-inline-start:6px}
 .band{position:relative;grid-row:1 / span 2;grid-column:2;overflow:hidden;background:var(--butter);display:flex;justify-content:center;isolation:isolate}
 .band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;filter:sepia(.4) saturate(.8);z-index:-1;mix-blend-mode:multiply}
-.band-text{writing-mode:vertical-rl;text-orientation:sideways;transform:rotate(180deg);font-family:var(--display);color:var(--choc);font-size:clamp(48px,14vw,68px);line-height:1;letter-spacing:.06em;white-space:nowrap;padding-block:30px 70px;align-self:center}
+.band-text{writing-mode:vertical-rl;text-orientation:sideways;transform:translateY(-50%) rotate(180deg);font-family:var(--display);color:var(--choc);font-size:clamp(38px,11.5vw,56px);line-height:1;letter-spacing:.06em;white-space:nowrap;align-self:flex-start;position:sticky;top:50svh;margin-bottom:96px}
 .band-season{position:absolute;bottom:16px;left:0;right:0;text-align:center;display:grid;gap:2px;color:var(--choc)}
 .band-season b{font-weight:500;font-size:9px;letter-spacing:.26em;text-transform:uppercase}
 .band-season .ar-d{font-size:14px}
@@ -394,7 +398,13 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
 .cel-th{width:88px;height:88px;background:#FBF1C9 url(img/cel-bg.webp) center/cover no-repeat;display:grid;place-items:center;overflow:hidden}
 .cel-th img{width:80%;height:80%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(66,49,47,.22))}
 .cel-th.photo img{width:100%;height:100%;object-fit:cover;filter:none}
-.whole{padding-top:34px}
+.whole{padding-top:8px}
+.whole-banner{position:relative;margin-top:34px;aspect-ratio:848/830;overflow:hidden;isolation:isolate}
+.whole-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.whole-banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(200deg,rgba(38,28,26,.55),rgba(38,28,26,0) 45%)}
+.wb-t{position:absolute;top:22px;right:20px;display:grid;justify-items:end;gap:6px;text-align:right}
+.wb-t span:first-child{font-family:var(--label);font-weight:200;font-size:19px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:var(--cream)}
+.wb-t .ar-d{font-size:20px;color:var(--butter)}
 .whole .list{margin-top:4px}
 .whole .list .item:first-child{border-top:0}
 .item.static{cursor:default}
@@ -442,7 +452,7 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
 
 <div class="app" id="app">
   <section class="view" id="v-cover" data-view="cover">
-    <div class="cover p-diamond">
+    <div class="cover photo-bg">
       <div class="cover-in wrap">
         <div class="eyebrow rise" style="--i:0">The Menu · <span class="ar">القائمة</span></div>
         <span class="logo rise" style="--i:1" role="img" aria-label="LE CAKÉRY by Ebtehal"></span>
@@ -450,7 +460,6 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
         <div class="intro rise" style="--i:3"><p class="en" id="intro-en"></p><p class="ar" id="intro-ar"></p></div>
         <a class="enter rise" style="--i:4" href="#home"><b>Enter the menu</b><span class="ar-d">ادخل إلى القائمة</span></a>
       </div>
-      <div class="cover-foot p-stripes" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -616,7 +625,7 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
   $('#v-cakes').innerHTML = `<div class="strip p-pastel" aria-hidden="true"></div>` +
     head('Cakes & Desserts', 'الكيك والحلويات', 'Made in our bakery every morning. Tap any item for details.', 'تُحضَّر في مخبزنا كل صباح. اضغط على أي صنف للتفاصيل.') +
     `<div class="list wrap">${byCat('cakes').map(itemRow).join('')}</div>` +
-    (byCat('whole').length ? `<section class="wrap whole"><div class="group-h"><h2>Whole Cakes</h2><span class="ar-d">كيكات كاملة</span></div>
+    (byCat('whole').length ? `<div class="whole-banner"><img src="img/whole-banner.webp" alt="" loading="lazy"><div class="wb-t"><span>Cakes for gathering<br>&amp; celebration</span><span class="ar-d">كيكات الضيافة والاحتفال</span></div></div><section class="wrap whole">
       <div class="list">${byCat('whole').map(i => `<article class="item static">${tile({ ...i, cut: i.img })}
         <div class="txt">${isSeason(i) ? badge(i) : ''}<span class="nm">${esc(i.en)}</span><span class="nm-ar">${esc(i.ar)}</span><p class="d full">${esc(i.descAr)}</p>${ptag(i)}</div></article>`).join('')}</div></section>` : '') +
     nextLink('cakes');
