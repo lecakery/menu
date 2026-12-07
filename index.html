@@ -153,7 +153,7 @@ img{max-width:100%;display:block}
 .cat-link:hover{padding-inline-start:6px}
 .band{position:relative;grid-row:1 / span 2;grid-column:2;overflow:hidden;background:var(--butter);display:flex;justify-content:center;isolation:isolate}
 .band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;filter:sepia(.4) saturate(.8);z-index:-1;mix-blend-mode:multiply}
-.band-text{writing-mode:vertical-rl;text-orientation:sideways;transform:translateY(-50%) rotate(180deg);font-family:var(--display);color:var(--choc);font-size:clamp(38px,11.5vw,56px);line-height:1;letter-spacing:.06em;white-space:nowrap;align-self:flex-start;position:sticky;top:50svh;margin-bottom:96px}
+.band-text{writing-mode:vertical-rl;text-orientation:sideways;transform:rotate(180deg);font-family:var(--display);color:var(--choc);font-size:clamp(48px,14.5vw,72px);line-height:1;letter-spacing:.06em;white-space:nowrap;align-self:flex-start;margin-top:34px}
 .band-season{position:absolute;bottom:16px;left:0;right:0;text-align:center;display:grid;gap:2px;color:var(--choc)}
 .band-season b{font-weight:500;font-size:9px;letter-spacing:.26em;text-transform:uppercase}
 .band-season .ar-d{font-size:14px}
@@ -550,6 +550,19 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
   $('#band-en').textContent = S.nameEn + ' edition';
   $('#band-ar').textContent = 'موسم ' + S.nameAr;
   $('#motto').innerHTML = M.brand.motto.map(esc).join('<i>·</i>');
+
+  /* stretch "LE CAKÉRY´S SEASONS" along the whole band */
+  const fitBand = () => {
+    const band = $('.band'), t = $('.band-text');
+    if (!band || !band.offsetHeight) return;
+    t.style.letterSpacing = '0px'; t.style.marginTop = '';
+    const n = t.textContent.length, natural = t.getBoundingClientRect().height;
+    const target = Math.min(band.offsetHeight - 96, innerHeight) - 34 - 30;
+    const s = Math.max(0, (target - natural) / n);
+    t.style.letterSpacing = s + 'px'; t.style.marginTop = (34 - s) + 'px';
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitBand);
+  addEventListener('resize', fitBand); addEventListener('hashchange', () => setTimeout(fitBand, 60));
 
   const best = live.filter(i => i.best);
   const sections = [{ id: 'best', en: 'Best Sellers', ar: 'الأكثر طلباً', hl: true }, ...M.categories];
