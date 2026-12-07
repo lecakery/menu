@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://lecakery.github.io/menu/sitemap.xml
-
+# updated 2026-12-07
