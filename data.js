@@ -103,7 +103,7 @@ window.MENU = {
     /* كيكات كاملة (تظهر في صفحة الكيك بدون صفحة تفاصيل) */
     { id: 'whole-fudge', cat: 'whole', en: 'Chocolate Caramel Fudge', ar: 'فدج الشوكولاتة بالكراميل', price: 158, cal: null, allergens: ['egg', 'milk', 'gluten'], img: 'img/w-fudge.webp',
       descAr: 'كيكة شوكولاتة غنية مشرّبة بجاناش الشوكولاتة الداكنة مع طبقة وفيرة من الكراميل المحضّر على طريقة لي كيكري.', descEn: 'Rich chocolate cake soaked in dark ganache under a generous layer of our house caramel.' },
-    { id: 'whole-pecan', cat: 'whole', en: 'Pecan Cake', ar: 'كيكة البيكان', price: 189, cal: null, allergens: ['walnut', 'egg', 'milk', 'gluten'], img: 'img/w-pecan.webp',
+    { id: 'whole-pecan', cat: 'whole', en: 'No. 1957', ar: 'كيكة 1957', price: 189, cal: null, allergens: ['walnut', 'egg', 'milk', 'gluten'], img: 'img/w-pecan.webp',
       descAr: 'طبقات من كيكة الشوكولاتة الهشة مع كراميل غني ممزوج بالبيكان المحمّص وجوز الهند الرطب.', descEn: 'Light chocolate layers with rich caramel, toasted pecans and moist coconut.' },
     { id: 'whole-mango', cat: 'whole', en: 'Tropical Mango Cake', ar: 'كيكة المانجو الاستوائية', price: 180, cal: null, allergens: ['coconut', 'egg', 'milk', 'gluten'], img: 'img/w-mango.webp',
       descAr: 'مزيج استوائي فريد: كيكة الفانيلا تعلوها طبقات من موس المانجو وكريمة جوز الهند الناعمة والباشن فروت المنعش.', descEn: 'Vanilla sponge under mango mousse, silky coconut cream and fresh passion fruit.' },
